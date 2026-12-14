@@ -1,5 +1,5 @@
 // This Pine Script™ source code is subject to the terms of the Mozilla Public License 2.0
-// © TJL Tracker V2 — Based on TopG Trading Course
+// © TJL Tracker V2 — Based on a trading course
 
 //@version=5
 indicator("TJL Tracker V2", overlay=true, max_boxes_count=500, max_lines_count=500, max_labels_count=500)
