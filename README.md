@@ -42,7 +42,7 @@ It is a charting aid, not a trading system. Its signals have no published test r
 
 ## Credits
 
-The method is based on the TopG Trading Course. This project is an independent implementation and is not endorsed by its authors.
+The method is based on a trading course.
 
 ## Contributing
 
