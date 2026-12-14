@@ -1,48 +1,53 @@
-# Algorithmic Market Structure Tracker (MTF)
+# TJL Tracker V2: market structure and zones for TradingView
 
-A high-performance algorithmic trading indicator built in Pine Script™ v5. This tool provides quantitative detection of market structure shifts (BOS), dynamic generation of high-probability entry zones, and a multi-timeframe (MTF) bias alignment engine.
+A free, open-source indicator written in Pine Script™ v5. It marks breaks of structure (BOS), draws a zone at the last pullback before each break, and shows trend direction on five timeframes.
 
-Designed for traders and developers who require systematic, mathematically defined market mapping rather than subjective chart drawing.
+It is a charting aid, not a trading system. Its signals have no published test results, so do not assume they make money. Nothing here is financial advice.
 
-## Core Features
+## What it does
 
-* **Algorithmic Structure Detection:** Mathematically identifies true swing highs and lows based on strict consecutive retracement logic, eliminating false signals.
-* **Dynamic Zone Generation (TJL 2 A+):** Automatically calculates pending, tapped, and breached entry zones based on the last valid pullback prior to a Break of Structure. Zone height is dynamically sized using wick and body percentages.
-* **Multi-Timeframe Alignment Engine:** Aggregates rolling trend bias across 5M, 15M, 1H, 4H, and 1D timeframes. 
-* **Live Dashboard:** On-chart HUD displaying real-time MTF alignment, active zone coordinates, and exact status tracking.
-* **Webhook-Ready Automation:** Native alert conditions for zone approaches (distance calculated in pips) and multi-timeframe confirmation signals, ready to be routed to trading bots.
+* **Swing points:** a swing high is confirmed after two down candles in a row, the second closing below the first one's low. A swing low is the mirror image.
+* **Break of structure:** a BOS is marked when a candle body moves past the last confirmed swing high or low.
+* **Zones (TJL 2 A+):** drawn from the last pullback candle before the break, using its wick plus a small share of its body. The three most recent zones are kept.
+* **Zone status:**
+  * *Pending:* price has not touched the zone.
+  * *Tapped:* price has entered the zone.
+  * *Breached:* a candle closed through the far side.
+* **Dashboard:** shows the bias for 5M, 15M, 1H, 4H and 1D, plus the latest zone for the chart's own timeframe.
+* **Confirmation label:** appears when all five timeframes point the same way.
+* **Alerts:** "price approaching a pending zone" and "timeframes aligned". They can be sent to other tools through TradingView's webhook alerts.
 
-## Installation
+## Install
 
-1. Navigate to [TradingView](https://www.tradingview.com/).
-2. Open the **Pine Editor** tab at the bottom of your chart.
-3. Open the `src/tjl_tracker_v2.pine` file from this repository and copy the source code.
-4. Paste the code into the Pine Editor.
-5. Click **Add to Chart**.
+1. Open [TradingView](https://www.tradingview.com/) and then the **Pine Editor**.
+2. Copy the code from `src/tjl_tracker_v2.pine` and paste it in.
+3. Click **Add to chart**. A 5-minute chart is recommended.
 
-## Technical Architecture & Logic
+## Settings
 
-### Retracement Validation
-The script does not rely on simple fractal logic. A swing high is only confirmed after a strict bearish retracement (two consecutive down candles where the second closes below the first's low). This ensures zones are only drawn on structurally significant pivots.
+| Setting | Default | What it changes |
+| :--- | :--- | :--- |
+| Structure Lookback Period | 30 | How many candles back to search for a swing high or low |
+| Zone Body % | 5.0 | How much of the candle body is added to the wick |
+| Show BOS Lines | On | Draws the break lines |
+| Show Multi-TF Table | On | Shows the dashboard |
+| Alert Distance (pips) | 10 | How close price must be to trigger the zone alert |
+| Pip Size | 0.0001 | Set 0.01 for JPY pairs, 0.1 for gold |
 
-### Zone State Machine
-Zones operate on a 3-state system, visually updating in real-time:
-* **Pending (Fresh):** Box extends forward; price has not yet interacted with the zone parameters.
-* **Tapped:** Price wicks into the calculated bounds. Box freezes its right edge.
-* **Breached:** Price closes entirely through the opposite bound of the zone, invalidating the setup.
+## Limits
 
-## Configuration Parameters
+* Signals on a candle that is still forming can appear and then disappear. This includes the higher-timeframe bias. Wait for the close.
+* On charts above 5 minutes, the 5M reading is not reliable.
+* The "Show R:R Calculator" setting does nothing yet.
 
-| Parameter Group | Description |
-| :--- | :--- |
-| **Structure Lookback** | Adjust the search period for extreme highs/lows prior to retracement validation. |
-| **Zone Body %** | Fine-tune the structural depth of the entry zones (calculates Wick + X% of the candle body). |
-| **Alert Distance** | Define the exact pip proximity required to trigger pre-emptive webhook alerts. |
+## Credits
 
-## License
-
-This project is licensed under the [Mozilla Public License 2.0](https://www.mozilla.org/en-US/MPL/2.0/).
+The method is based on the TopG Trading Course. This project is an independent implementation and is not endorsed by its authors.
 
 ## Contributing
 
-Pull requests are welcome. For major changes (such as adding new zone variations or integrating volume-weighted confirmation), please open an issue first to discuss the proposed logic changes.
+Pull requests are welcome. For larger changes, please open an issue first.
+
+## License
+
+[MIT](LICENSE)
